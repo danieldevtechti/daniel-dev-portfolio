@@ -3,1059 +3,983 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Daniel Oliveira — Desenvolvedor Front-End & Landing Pages</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <meta name="description" content="Daniel Oliveira - Desenvolvedor Web em Salvador-BA. Criação de sites e landing pages profissionais para negócios locais com entrega em até 24h." />
+  <title>Daniel Oliveira | Sites & Landing Pages Profissionais</title>
   <style>
+    /* ========== VARIÁVEIS (MESMA ESTRUTURA DO SEU TEMPLATE) ========== */
     :root {
-      --bg: #09090b;
-      --bg-elevated: #111114;
-      --bg-card: #141418;
-      --border: #232329;
-      --border-hover: #3f3f4a;
-      --text: #fafafa;
-      --text-secondary: #a1a1aa;
-      --text-muted: #71717a;
-      --brand: #6366f1;
-      --brand-glow: rgba(99, 102, 241, 0.16);
-      --green: #22c55e;
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --secondary: #2563eb;
+      --accent: #facc15;
+      --bg: #f8fafc;
+      --bg-alt: #f1f5f9;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --text-light: #475569;
+      --white: #ffffff;
+      --border: #e2e8f0;
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      --shadow-hover: 0 8px 30px rgba(0, 0, 0, 0.14);
       --radius: 12px;
-      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-display: 'Space Grotesk', sans-serif;
-      --font-mono: 'JetBrains Mono', monospace;
+      --radius-sm: 8px;
+      --transition: all 0.3s ease;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+    [data-theme="dark"] {
+      --bg: #0f172a;
+      --bg-alt: #1e293b;
+      --surface: #1e293b;
+      --text: #f8fafc;
+      --text-light: #cbd5e1;
+      --border: #334155;
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+      --shadow-hover: 0 8px 30px rgba(0, 0, 0, 0.5);
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
 
     body {
-      font-family: var(--font-sans);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
       background-color: var(--bg);
-      background-image:
-        radial-gradient(circle at 18% 0%, rgba(99, 102, 241, 0.12), transparent 36%),
-        radial-gradient(circle at 82% 12%, rgba(34, 197, 94, 0.05), transparent 30%),
-        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
       color: var(--text);
       line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
-    .container {
-      width: 100%;
-      max-width: 1140px;
-      margin: 0 auto;
-      padding: 0 24px;
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+    img { max-width: 100%; height: auto; display: block; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    /* ========== TIPOGRAFIA ========== */
+    h1 { font-size: clamp(2rem, 4.5vw, 3.3rem); font-weight: 800; line-height: 1.18; margin-bottom: 1rem; }
+    h2 { font-size: clamp(1.75rem, 3.5vw, 2.4rem); font-weight: 700; margin-bottom: 0.5rem; }
+    h3 { font-size: clamp(1.15rem, 2.5vw, 1.35rem); font-weight: 600; margin-bottom: 0.5rem; }
+    h4 { font-size: 1.05rem; font-weight: 600; }
+    p { color: var(--text-light); margin-bottom: 1rem; }
+
+    /* ========== BOTÕES ========== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 26px;
+      border-radius: var(--radius);
+      font-weight: 600;
+      font-size: 0.98rem;
+      cursor: pointer;
+      transition: var(--transition);
+      border: none;
+      gap: 8px;
     }
 
-    /* Keyframes */
-    @keyframes fadeUp {
-      from {
-        opacity: 0;
-        transform: translateY(18px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--white);
+      box-shadow: 0 4px 15px rgba(29, 78, 216, 0.35);
     }
 
-    @keyframes pulseDot {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.65; transform: scale(1.25); }
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
     }
 
-    .hero-anim {
-      opacity: 0;
-      animation: fadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    .btn-secondary {
+      background: var(--white);
+      color: var(--primary);
+      border: 2px solid var(--white);
     }
 
-    .d1 { animation-delay: 0.05s; }
-    .d2 { animation-delay: 0.14s; }
-    .d3 { animation-delay: 0.22s; }
-    .d4 { animation-delay: 0.3s; }
-    .d5 { animation-delay: 0.38s; }
-
-    /* Scroll reveal */
-    .reveal {
-      opacity: 0;
-      transform: translateY(20px);
-      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
-                  transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    .btn-secondary:hover {
+      background: transparent;
+      color: var(--white);
     }
 
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
+    .btn-whatsapp {
+      background: #25d366;
+      color: var(--white);
+      box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
     }
 
-    /* Header */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(9, 9, 11, 0.82);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
+    .btn-whatsapp:hover {
+      background: #128c7e;
+      transform: translateY(-2px);
+    }
+
+    /* ========== HEADER ========== */
+    .header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      z-index: 1000;
+      padding: 14px 0;
+      transition: var(--transition);
     }
 
     .nav {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 64px;
-    }
-
-    .logo {
-      font-family: var(--font-mono);
-      font-size: 0.92rem;
-      font-weight: 600;
-      color: var(--text);
-      text-decoration: none;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .logo-mark {
-      width: 10px;
-      height: 10px;
-      border-radius: 2px;
-      background: var(--brand);
-      box-shadow: 0 0 12px rgba(99, 102, 241, 0.65);
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 28px;
-    }
-
-    .nav-links a {
-      color: var(--text-secondary);
-      text-decoration: none;
-      font-size: 0.88rem;
-      font-weight: 500;
-      transition: color 0.15s;
-    }
-
-    .nav-links a:hover {
-      color: var(--text);
-    }
-
-    .nav-btn {
-      background: var(--text);
-      color: var(--bg) !important;
-      padding: 8px 14px;
-      border-radius: 8px;
-      font-weight: 600 !important;
-      font-size: 0.84rem !important;
-      transition: opacity 0.15s, transform 0.15s;
-    }
-
-    .nav-btn:hover {
-      opacity: 0.9;
-      transform: translateY(-1px);
-    }
-
-    /* Hero */
-    .hero {
-      padding: 88px 0 64px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.35fr 0.65fr;
-      gap: 48px;
-      align-items: end;
-    }
-
-    .status {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: var(--text-secondary);
-      border: 1px solid var(--border);
-      background: var(--bg-elevated);
-      padding: 6px 12px;
-      border-radius: 6px;
-      margin-bottom: 24px;
-    }
-
-    .status-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--green);
-      box-shadow: 0 0 8px var(--green);
-      animation: pulseDot 2.2s infinite ease-in-out;
-    }
-
-    h1 {
-      font-family: var(--font-display);
-      font-size: clamp(2.4rem, 5.2vw, 4rem);
-      font-weight: 700;
-      line-height: 1.04;
-      letter-spacing: -0.035em;
-      margin-bottom: 20px;
-    }
-
-    h1 .muted {
-      color: var(--text-muted);
-    }
-
-    .hero-desc {
-      color: var(--text-secondary);
-      font-size: 1.05rem;
-      max-width: 580px;
-      margin-bottom: 30px;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 32px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 12px 20px;
-      border-radius: 8px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      text-decoration: none;
-      transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1);
-      cursor: pointer;
-    }
-
-    .btn-primary {
-      background: var(--text);
-      color: var(--bg);
-      border: 1px solid var(--text);
-    }
-
-    .btn-primary:hover {
-      background: #e4e4e7;
-      transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(255, 255, 255, 0.08);
-    }
-
-    .btn-outline {
-      background: transparent;
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-
-    .btn-outline:hover {
-      border-color: var(--border-hover);
-      background: var(--bg-elevated);
-      transform: translateY(-2px);
-    }
-
-    .socials-row {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
-
-    .social-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      color: var(--text-secondary);
-      text-decoration: none;
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      transition: color 0.15s, transform 0.15s;
-    }
-
-    .social-link:hover {
-      color: var(--text);
-      transform: translateY(-1px);
-    }
-
-    .social-link svg {
-      width: 16px;
-      height: 16px;
-    }
-
-    /* Terminal Card */
-    .meta-panel {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
-      transition: border-color 0.2s;
-    }
-
-    .meta-panel:hover {
-      border-color: var(--border-hover);
-    }
-
-    .meta-header {
-      display: flex;
       justify-content: space-between;
       align-items: center;
-      padding-bottom: 12px;
-      margin-bottom: 14px;
-      border-bottom: 1px solid var(--border);
-      color: var(--text-muted);
-      font-size: 0.72rem;
-    }
-
-    .meta-live {
-      color: var(--green);
-    }
-
-    .meta-row {
-      display: flex;
-      justify-content: space-between;
-      padding: 7px 0;
-      border-bottom: 1px dashed rgba(255, 255, 255, 0.06);
-    }
-
-    .meta-row:last-child {
-      border-bottom: none;
-    }
-
-    .meta-key { color: var(--text-muted); }
-    .meta-val { color: var(--text); font-weight: 500; }
-
-    /* Section */
-    .section {
-      padding: 72px 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .section-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 20px;
-      flex-wrap: wrap;
-      margin-bottom: 32px;
-    }
-
-    .section-kicker {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      color: var(--brand);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      margin-bottom: 8px;
-      display: block;
-    }
-
-    h2 {
-      font-family: var(--font-display);
-      font-size: clamp(1.7rem, 3vw, 2.25rem);
-      font-weight: 700;
-      letter-spacing: -0.025em;
-      line-height: 1.15;
-    }
-
-    .section-sub {
-      color: var(--text-secondary);
-      font-size: 0.94rem;
-      max-width: 440px;
-    }
-
-    /* Filters */
-    .filters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 24px;
-    }
-
-    .filter-btn {
-      background: transparent;
-      color: var(--text-secondary);
-      border: 1px solid var(--border);
-      padding: 7px 14px;
-      border-radius: 6px;
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      cursor: pointer;
-      transition: all 0.16s ease;
-    }
-
-    .filter-btn:hover {
-      color: var(--text);
-      border-color: var(--border-hover);
-    }
-
-    .filter-btn.active {
-      background: var(--text);
-      color: var(--bg);
-      border-color: var(--text);
-      font-weight: 600;
-    }
-
-    /* Projects Grid + Spotlight Hover */
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
       gap: 16px;
     }
 
-    .project-card {
+    .logo {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: -0.02em;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .nav-menu {
+      display: flex;
+      gap: 26px;
+      align-items: center;
+    }
+
+    .nav-menu a {
+      font-weight: 500;
+      color: var(--text);
+      font-size: 0.95rem;
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .nav-menu a:hover { color: var(--primary); }
+
+    .nav-menu a::after {
+      content: '';
+      position: absolute;
+      bottom: -5px; left: 0;
+      width: 0; height: 2px;
+      background: var(--primary);
+      transition: var(--transition);
+    }
+
+    .nav-menu a:hover::after { width: 100%; }
+
+    .theme-btn {
+      width: 38px; height: 38px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 1.05rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+    }
+
+    .theme-btn:hover { border-color: var(--primary); }
+
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 5px;
+    }
+
+    .nav-toggle span {
+      display: block;
+      width: 24px; height: 3px;
+      background: var(--text);
+      border-radius: 3px;
+      transition: var(--transition);
+    }
+
+    /* ========== HERO FULLSCREEN (MESMO ESTILO DO RESTAURANTE) ========== */
+    .hero {
+      padding: 130px 0 80px;
+      min-height: 92vh;
+      display: flex;
+      align-items: center;
       position: relative;
       overflow: hidden;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      text-decoration: none;
-      color: inherit;
-      transition: border-color 0.2s, transform 0.2s, background 0.2s;
-      --mx: 50%;
-      --my: 50%;
     }
 
-    .project-card::before {
-      content: "";
+    .hero-background {
       position: absolute;
       inset: 0;
-      background: radial-gradient(320px circle at var(--mx) var(--my), var(--brand-glow), transparent 60%);
-      opacity: 0;
-      transition: opacity 0.25s ease;
-      pointer-events: none;
+      z-index: 0;
     }
 
-    .project-card:hover::before {
-      opacity: 1;
+    .hero-bg-image {
+      width: 100%; height: 100%;
+      object-fit: cover;
     }
 
-    .project-card:hover {
-      border-color: var(--border-hover);
-      background: #18181d;
-      transform: translateY(-3px);
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.92) 0%, rgba(30, 58, 138, 0.78) 100%);
     }
 
-    .project-card > * {
+    .hero .container {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 56px;
+      align-items: center;
       position: relative;
       z-index: 1;
     }
 
-    .project-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-    }
-
-    .project-idx { color: var(--text-muted); }
-
-    .project-tag {
-      color: var(--text-secondary);
-      border: 1px solid var(--border);
-      padding: 2px 8px;
-      border-radius: 4px;
-      background: var(--bg-elevated);
-    }
-
-    .project-card h3 {
-      font-family: var(--font-display);
-      font-size: 1.08rem;
-      font-weight: 600;
-      margin-bottom: 6px;
-      letter-spacing: -0.01em;
-    }
-
-    .project-card p {
-      color: var(--text-secondary);
-      font-size: 0.87rem;
+    .hero-badge {
+      display: inline-block;
+      background: var(--accent);
+      color: #0f172a;
+      padding: 7px 16px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 700;
       margin-bottom: 18px;
     }
 
-    .project-footer {
+    .hero h1 { color: var(--white); }
+
+    .hero-subtitle {
+      font-size: 1.15rem;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 28px;
+    }
+
+    .hero-buttons {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      color: var(--text-muted);
-      transition: color 0.18s;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 36px;
     }
 
-    .project-footer .arrow {
-      transition: transform 0.2s;
+    .hero-stats {
+      display: flex;
+      gap: 36px;
+      flex-wrap: wrap;
     }
 
-    .project-card:hover .project-footer {
-      color: var(--text);
+    .stat-number {
+      display: block;
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--accent);
     }
 
-    .project-card:hover .project-footer .arrow {
-      transform: translate(2px, -2px);
+    .stat-label {
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.82);
     }
 
-    /* Stack & Process */
-    .two-col {
+    .hero-visual {
+      display: flex;
+      justify-content: center;
+    }
+
+    .hero-image-container {
+      width: 100%;
+      max-width: 360px;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+      border: 5px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .hero-main-image {
+      width: 100%; height: 100%;
+      object-fit: cover;
+    }
+
+    .floating-badge {
+      position: absolute;
+      bottom: 22px; left: 50%;
+      transform: translateX(-50%);
+      background: var(--white);
+      color: #0f172a;
+      padding: 8px 18px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      box-shadow: var(--shadow);
+      white-space: nowrap;
+    }
+
+    /* ========== SEÇÕES GERAIS ========== */
+    section { padding: 88px 0; }
+
+    .section-header {
+      text-align: center;
+      max-width: 620px;
+      margin: 0 auto 48px;
+    }
+
+    .section-header p { font-size: 1.05rem; }
+
+    /* ========== SOBRE ========== */
+    .sobre { background: var(--surface); }
+
+    .sobre-content {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 32px;
+      gap: 56px;
+      align-items: center;
     }
 
-    .panel {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
+    .sobre-image {
       border-radius: var(--radius);
-      padding: 28px;
-      transition: border-color 0.2s;
+      overflow: hidden;
+      box-shadow: var(--shadow);
     }
 
-    .panel:hover {
-      border-color: var(--border-hover);
+    .sobre-features {
+      display: grid;
+      gap: 22px;
+      margin-top: 24px;
     }
 
-    .panel h3 {
-      font-family: var(--font-display);
-      font-size: 1.2rem;
-      margin-bottom: 10px;
+    .feature {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
     }
 
-    .panel p {
-      color: var(--text-secondary);
-      font-size: 0.92rem;
-      margin-bottom: 18px;
-    }
+    .feature-icon { font-size: 1.8rem; flex-shrink: 0; }
+    .feature p { margin: 0; font-size: 0.94rem; }
 
-    .stack-list {
+    /* ========== PORTFÓLIO / PROJETOS ========== */
+    .projetos { background: var(--bg-alt); }
+
+    .filters {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 32px;
     }
 
-    .stack-pill {
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
+    .filter-btn {
+      background: var(--surface);
       color: var(--text);
-      background: var(--bg-card);
       border: 1px solid var(--border);
-      padding: 6px 12px;
-      border-radius: 6px;
-      transition: border-color 0.15s, transform 0.15s;
+      padding: 9px 18px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: var(--transition);
     }
 
-    .stack-pill:hover {
-      border-color: var(--brand);
-      transform: translateY(-1px);
+    .filter-btn:hover { border-color: var(--primary); color: var(--primary); }
+
+    .filter-btn.active {
+      background: var(--primary);
+      color: var(--white);
+      border-color: var(--primary);
     }
 
-    .process-list {
+    .projetos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 26px;
+    }
+
+    .projeto-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
       display: flex;
       flex-direction: column;
-      gap: 16px;
-    }
-
-    .process-item {
-      display: grid;
-      grid-template-columns: 32px 1fr;
-      gap: 12px;
-      align-items: start;
-    }
-
-    .process-num {
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      color: var(--brand);
-      font-weight: 600;
-      padding-top: 2px;
-    }
-
-    .process-item strong {
-      display: block;
-      font-size: 0.94rem;
-      margin-bottom: 2px;
-    }
-
-    .process-item span {
-      color: var(--text-secondary);
-      font-size: 0.86rem;
-    }
-
-    /* Contact */
-    .contact-box {
-      background: linear-gradient(135deg, rgba(99, 102, 241, 0.08), var(--bg-elevated) 55%);
+      transition: var(--transition);
       border: 1px solid var(--border);
-      border-radius: 16px;
+    }
+
+    .projeto-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .projeto-image {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: var(--bg);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .projeto-image img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: top;
+      transition: var(--transition);
+    }
+
+    .projeto-card:hover .projeto-image img { transform: scale(1.06); }
+
+    .thumb-fallback {
+      display: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-light);
+      padding: 16px;
+      text-align: center;
+    }
+
+    .projeto-content {
+      padding: 22px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      justify-content: space-between;
+    }
+
+    .projeto-content p { font-size: 0.92rem; margin-bottom: 16px; }
+
+    .tag-pill {
+      display: inline-block;
+      background: var(--primary);
+      color: var(--white);
+      padding: 6px 14px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.82rem;
+    }
+
+    /* ========== BENEFÍCIOS (FAIXA AZUL FORTE) ========== */
+    .beneficios {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: var(--white);
+    }
+
+    .beneficios .section-header h2,
+    .beneficios .section-header p { color: var(--white); }
+
+    .beneficios-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 24px;
+    }
+
+    .beneficio-card {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 28px;
+      border-radius: var(--radius);
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      transition: var(--transition);
+    }
+
+    .beneficio-card:hover {
+      background: rgba(255, 255, 255, 0.18);
+      transform: translateY(-4px);
+    }
+
+    .beneficio-icon { font-size: 2.2rem; margin-bottom: 12px; }
+    .beneficio-card h3 { color: var(--white); }
+    .beneficio-card p { color: rgba(255, 255, 255, 0.9); margin: 0; font-size: 0.94rem; }
+
+    /* ========== FAQ (IGUAL AO SEU TEMPLATE) ========== */
+    .faq { background: var(--surface); }
+
+    .faq-list { max-width: 800px; margin: 0 auto; }
+
+    .faq-item {
+      margin-bottom: 14px;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .faq-question {
+      width: 100%;
+      background: var(--bg);
+      border: none;
+      padding: 18px 24px;
+      text-align: left;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: var(--transition);
+    }
+
+    .faq-question:hover { background: var(--bg-alt); }
+
+    .faq-icon { font-size: 1.4rem; font-weight: 400; transition: var(--transition); }
+    .faq-item.active .faq-icon { transform: rotate(45deg); }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.3s ease;
+      background: var(--surface);
+    }
+
+    .faq-item.active .faq-answer {
+      max-height: 300px;
+      padding: 18px 24px;
+    }
+
+    .faq-answer p { margin: 0; }
+
+    /* ========== CONTATO ========== */
+    .contato { background: var(--bg-alt); }
+
+    .contato-box {
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
       padding: 48px 32px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 32px;
-      flex-wrap: wrap;
+      text-align: center;
+      max-width: 780px;
+      margin: 0 auto;
+      border: 1px solid var(--border);
     }
 
-    .contact-box h2 { margin-bottom: 8px; }
-
-    .contact-box p {
-      color: var(--text-secondary);
-      max-width: 520px;
-      font-size: 0.96rem;
-    }
-
-    .price-block { text-align: right; }
-
-    .price-label {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-    }
-
-    .price-value {
-      font-family: var(--font-display);
-      font-size: 2.6rem;
+    .preco-destaque {
+      display: inline-block;
+      background: var(--accent);
+      color: #0f172a;
       font-weight: 700;
-      line-height: 1.1;
-      margin: 4px 0 14px;
+      padding: 8px 18px;
+      border-radius: 50px;
+      font-size: 0.92rem;
+      margin: 10px 0 24px;
     }
 
-    /* Footer */
-    footer {
-      padding: 36px 0 48px;
+    /* ========== FOOTER ========== */
+    .footer {
+      background: #0f172a;
+      color: var(--white);
+      padding: 50px 0 24px;
+      text-align: center;
     }
 
-    .footer-inner {
+    .footer-logo { font-size: 1.5rem; font-weight: 800; margin-bottom: 8px; }
+    .footer p { color: rgba(255, 255, 255, 0.7); margin-bottom: 20px; }
+
+    .footer-links {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
+      justify-content: center;
+      gap: 24px;
       flex-wrap: wrap;
-      gap: 16px;
-      color: var(--text-muted);
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
+      margin-bottom: 24px;
     }
 
-    @media (max-width: 960px) {
-      .hero-grid { grid-template-columns: 1fr; }
-      .projects-grid { grid-template-columns: repeat(2, 1fr); }
-      .two-col { grid-template-columns: 1fr; }
-      .price-block { text-align: left; }
+    .footer-links a { color: rgba(255, 255, 255, 0.8); font-weight: 500; transition: var(--transition); }
+    .footer-links a:hover { color: var(--white); }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding-top: 18px;
+      font-size: 0.86rem;
+      color: rgba(255, 255, 255, 0.55);
     }
 
-    @media (max-width: 640px) {
-      .nav-links a:not(.nav-btn) { display: none; }
-      .hero { padding: 56px 0 44px; }
-      .projects-grid { grid-template-columns: 1fr; }
-      .contact-box { padding: 32px 22px; }
+    /* ========== ANIMAÇÃO DE ENTRADA ========== */
+    .anim-item {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .anim-item.in-view { opacity: 1; transform: translateY(0); }
+
+    /* ========== RESPONSIVO ========== */
+    @media (max-width: 992px) {
+      .hero .container,
+      .sobre-content { grid-template-columns: 1fr; text-align: center; }
+      .hero-buttons, .hero-stats { justify-content: center; }
+      .hero-visual { order: -1; }
+      .hero-image-container { max-width: 260px; }
+      .feature { text-align: left; }
+    }
+
+    @media (max-width: 768px) {
+      .nav-menu {
+        position: fixed;
+        top: 66px; left: 0; right: 0;
+        background: var(--surface);
+        flex-direction: column;
+        padding: 24px;
+        gap: 18px;
+        box-shadow: var(--shadow);
+        transform: translateY(-150%);
+        opacity: 0;
+      }
+      .nav-menu.active { transform: translateY(0); opacity: 1; }
+      .nav-toggle { display: flex; }
+      .nav-toggle.active span:nth-child(1) { transform: rotate(45deg) translate(6px, 6px); }
+      .nav-toggle.active span:nth-child(2) { opacity: 0; }
+      .nav-toggle.active span:nth-child(3) { transform: rotate(-45deg) translate(6px, -6px); }
+      section { padding: 64px 0; }
+      .contato-box { padding: 36px 20px; }
     }
   </style>
 </head>
 <body>
 
-  <header>
-    <div class="container nav">
-      <a href="#" class="logo">
-        <span class="logo-mark"></span>
-        daniel.dev
-      </a>
-      <nav class="nav-links">
-        <a href="#projetos">Projetos</a>
-        <a href="#sobre">Stack</a>
-        <a href="#contato" class="nav-btn">Solicitar página</a>
+  <!-- ========== HEADER ========== -->
+  <header class="header" id="header">
+    <div class="container">
+      <nav class="nav">
+        <a href="#inicio" class="logo">Daniel Oliveira</a>
+
+        <div class="nav-right">
+          <ul class="nav-menu" id="navMenu">
+            <li><a href="#inicio">Início</a></li>
+            <li><a href="#sobre">Sobre</a></li>
+            <li><a href="#projetos">Projetos</a></li>
+            <li><a href="#faq">Dúvidas</a></li>
+            <li><a href="#contato">Contato</a></li>
+          </ul>
+
+          <button class="theme-btn" id="themeToggle" aria-label="Alternar tema claro e escuro" title="Modo claro / escuro">🌙</button>
+
+          <button class="nav-toggle" id="navToggle" aria-label="Abrir menu">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
       </nav>
     </div>
   </header>
 
-  <main>
-    <!-- Hero -->
-    <section class="hero">
-      <div class="container hero-grid">
-        <div>
-          <div class="status hero-anim d1">
-            <span class="status-dot"></span>
-            Disponível para projetos • Salvador, BA
+  <!-- ========== HERO ========== -->
+  <section class="hero" id="inicio">
+    <div class="hero-background">
+      <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1600&q=80" alt="Ambiente de trabalho de desenvolvimento web" class="hero-bg-image" />
+      <div class="hero-overlay"></div>
+    </div>
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-badge">⚡ Entrega em até 24 horas</div>
+        <h1>Sites profissionais que transformam cliques em clientes no WhatsApp</h1>
+        <p class="hero-subtitle">Crio páginas rápidas, bonitas e feitas sob medida para negócios locais e profissionais liberais em Salvador e todo o Brasil.</p>
+        <div class="hero-buttons">
+          <a href="#projetos" class="btn btn-primary">Ver 15 Modelos Prontos</a>
+          <a id="heroWa" href="#" class="btn btn-secondary" target="_blank" rel="noopener">Falar no WhatsApp</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat">
+            <span class="stat-number">15</span>
+            <span class="stat-label">Modelos publicados</span>
           </div>
-          <h1 class="hero-anim d2">Daniel Oliveira.<br /><span class="muted">Desenvolvedor Web &amp; Landing Pages.</span></h1>
-          <p class="hero-desc hero-anim d3">
-            Construo páginas rápidas, responsivas e focadas em conversão para negócios locais e profissionais liberais — do código ao ar em até 24 horas.
-          </p>
-          <div class="hero-actions hero-anim d4">
-            <a href="#projetos" class="btn btn-primary">Ver 15 projetos publicados</a>
-            <a id="hero-wa" href="#" target="_blank" rel="noopener" class="btn btn-outline">Falar no WhatsApp</a>
+          <div class="stat">
+            <span class="stat-number">24h</span>
+            <span class="stat-label">Prazo médio</span>
           </div>
-          <div class="socials-row hero-anim d5">
-            <a id="link-github" href="#" target="_blank" rel="noopener" class="social-link">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-              GitHub
-            </a>
-            <a id="link-linkedin" href="#" target="_blank" rel="noopener" class="social-link">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
-              LinkedIn
-            </a>
-            <a id="link-instagram" href="#" target="_blank" rel="noopener" class="social-link">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-              Instagram
-            </a>
+          <div class="stat">
+            <span class="stat-number">R$ 150+</span>
+            <span class="stat-label">Orçamento acessível</span>
           </div>
         </div>
-
-        <aside class="meta-panel hero-anim d3">
-          <div class="meta-header">
-            <span>profile.json</span>
-            <span class="meta-live">● live</span>
-          </div>
-          <div class="meta-row">
-            <span class="meta-key">localização</span>
-            <span class="meta-val">Salvador, BA</span>
-          </div>
-          <div class="meta-row">
-            <span class="meta-key">formação</span>
-            <span class="meta-val">Ciência da Computação</span>
-          </div>
-          <div class="meta-row">
-            <span class="meta-key">publicados</span>
-            <span class="meta-val">15 landing pages</span>
-          </div>
-          <div class="meta-row">
-            <span class="meta-key">prazo médio</span>
-            <span class="meta-val">24 horas</span>
-          </div>
-          <div class="meta-row">
-            <span class="meta-key">investimento</span>
-            <span class="meta-val">R$ 150</span>
-          </div>
-        </aside>
       </div>
-    </section>
 
-    <!-- Projetos -->
-    <section id="projetos" class="section">
-      <div class="container">
-        <div class="section-header reveal">
-          <div>
-            <span class="section-kicker">// catálogo</span>
-            <h2>Projetos publicados</h2>
-          </div>
-          <p class="section-sub">
-            Todos os 15 modelos abaixo estão no ar no Netlify. Clique em qualquer card para testar a navegação real.
-          </p>
+      <div class="hero-visual">
+        <div class="hero-image-container">
+          <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?w=600&q=80" alt="Exemplo de site no celular" class="hero-main-image" />
+          <div class="floating-badge">100% feito pro celular</div>
         </div>
-
-        <div class="filters reveal" id="filters">
-          <button class="filter-btn active" data-filter="todos">todos (15)</button>
-          <button class="filter-btn" data-filter="saude">saúde &amp; beleza</button>
-          <button class="filter-btn" data-filter="servicos">serviços &amp; negócios</button>
-          <button class="filter-btn" data-filter="comercio">comércio &amp; estilo</button>
-          <button class="filter-btn" data-filter="auto-pet">automotivo &amp; pet</button>
-        </div>
-
-        <div class="projects-grid" id="projects-grid"></div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- Sobre / Stack -->
-    <section id="sobre" class="section">
-      <div class="container two-col">
-        <div class="panel reveal">
-          <span class="section-kicker">// stack &amp; perfil</span>
-          <h3>Código limpo e foco em resultado</h3>
-          <p>
-            Estudante de Ciência da Computação na UniAmérica Descomplica. Desenvolvo interfaces rápidas, responsivas para celular e otimizadas para transformar visitantes vindos do Instagram em contatos diretos no WhatsApp.
-          </p>
-          <div class="stack-list">
-            <span class="stack-pill">HTML5</span>
-            <span class="stack-pill">CSS3</span>
-            <span class="stack-pill">JavaScript</span>
-            <span class="stack-pill">Git &amp; GitHub</span>
-            <span class="stack-pill">Netlify</span>
-            <span class="stack-pill">Mobile-First</span>
-          </div>
+  <!-- ========== SOBRE ========== -->
+  <section class="sobre" id="sobre">
+    <div class="container">
+      <div class="section-header">
+        <h2>Por que ter uma página própria?</h2>
+        <p>Mais credibilidade para quem chega pelo seu Instagram</p>
+      </div>
+      <div class="sobre-content">
+        <div class="sobre-image anim-item">
+          <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=700&q=80" alt="Site profissional em computador" />
         </div>
-
-        <div class="panel reveal">
-          <span class="section-kicker">// fluxo</span>
-          <h3>Como funciona a entrega</h3>
-          <div class="process-list">
-            <div class="process-item">
-              <span class="process-num">01</span>
+        <div class="sobre-info anim-item">
+          <p>Sou <strong>Daniel Oliveira</strong>, desenvolvedor web e estudante de Ciência da Computação em Salvador-BA. Ajudo empresas locais e profissionais autônomos a saírem dos links genéricos e terem uma página que passa confiança logo no primeiro clique.</p>
+          <div class="sobre-features">
+            <div class="feature">
+              <div class="feature-icon">📱</div>
               <div>
-                <strong>Briefing rápido</strong>
-                <span>Você escolhe o estilo e envia logo, cores, serviços e número do WhatsApp.</span>
+                <h3>Pensado para o celular</h3>
+                <p>Layout adaptado para abrir rápido e ficar impecável em qualquer tela.</p>
               </div>
             </div>
-            <div class="process-item">
-              <span class="process-num">02</span>
+            <div class="feature">
+              <div class="feature-icon">💬</div>
               <div>
-                <strong>Desenvolvimento em até 24h</strong>
-                <span>Adapto toda a estrutura para a identidade visual da sua marca e reviso no celular.</span>
+                <h3>Foco direto no WhatsApp</h3>
+                <p>Botões estratégicos para o cliente ver seus serviços e te chamar sem enrolação.</p>
               </div>
             </div>
-            <div class="process-item">
-              <span class="process-num">03</span>
+            <div class="feature">
+              <div class="feature-icon">🚀</div>
               <div>
-                <strong>Publicação no ar</strong>
-                <span>Entrega pronta para colocar na bio do Instagram. Domínio próprio (.com.br) opcional.</span>
+                <h3>Rápido e sem complicação</h3>
+                <p>Você me manda suas informações e em até 24h sua página simples já está no ar.</p>
               </div>
             </div>
           </div>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- Contato -->
-    <section id="contato" class="section" style="border-bottom: none;">
-      <div class="container">
-        <div class="contact-box reveal">
-          <div>
-            <span class="section-kicker">// contato</span>
-            <h2>Pronto para tirar sua página do papel?</h2>
-            <p>
-              Troque links genéricos por uma landing page própria com design limpo, carregamento rápido e botão direto para o seu WhatsApp.
-            </p>
-          </div>
-          <div class="price-block">
-            <div class="price-label">valor único • entrega em 24h</div>
-            <div class="price-value">R$ 150</div>
-            <a id="cta-wa" href="#" target="_blank" rel="noopener" class="btn btn-primary">Solicitar no WhatsApp ↗</a>
-          </div>
+  <!-- ========== PROJETOS ========== -->
+  <section class="projetos" id="projetos">
+    <div class="container">
+      <div class="section-header">
+        <h2>Modelos Prontos para Testar</h2>
+        <p>Clique em qualquer projeto para abrir o site funcionando de verdade</p>
+      </div>
+
+      <div class="filters" id="filters">
+        <button class="filter-btn active" data-filter="todos">Todos (15)</button>
+        <button class="filter-btn" data-filter="saude">Saúde &amp; Beleza</button>
+        <button class="filter-btn" data-filter="servicos">Serviços &amp; Negócios</button>
+        <button class="filter-btn" data-filter="comercio">Comércio &amp; Estilo</button>
+        <button class="filter-btn" data-filter="auto-pet">Automotivo &amp; Pet</button>
+      </div>
+
+      <div class="projetos-grid" id="projetosGrid"></div>
+    </div>
+  </section>
+
+  <!-- ========== BENEFÍCIOS ========== -->
+  <section class="beneficios">
+    <div class="container">
+      <div class="section-header">
+        <h2>O Que Você Recebe</h2>
+        <p>Tudo o que o seu negócio precisa para se destacar online</p>
+      </div>
+      <div class="beneficios-grid">
+        <div class="beneficio-card anim-item">
+          <div class="beneficio-icon">🎨</div>
+          <h3>Visual da Sua Marca</h3>
+          <p>Cores, logo, fotos e textos adaptados para a identidade do seu negócio.</p>
+        </div>
+        <div class="beneficio-card anim-item">
+          <div class="beneficio-icon">⚡</div>
+          <h3>Carregamento Rápido</h3>
+          <p>Site leve para o cliente não fechar a página antes mesmo de abrir.</p>
+        </div>
+        <div class="beneficio-card anim-item">
+          <div class="beneficio-icon">⏱️</div>
+          <h3>Entrega em 24h</h3>
+          <p>Agilidade real para você já colocar o link na bio e começar a divulgar.</p>
+        </div>
+        <div class="beneficio-card anim-item">
+          <div class="beneficio-icon">💸</div>
+          <h3>Sem Mensalidade</h3>
+          <p>Pagamento único para hospedagem gratuita. Domínio próprio (.com.br) opcional.</p>
         </div>
       </div>
-    </section>
-  </main>
+    </div>
+  </section>
 
-  <footer>
-    <div class="container footer-inner">
-      <span>© 2026 Daniel Oliveira dos Santos Junior</span>
-      <div class="socials-row">
-        <a id="footer-github" href="#" target="_blank" rel="noopener" class="social-link">GitHub</a>
-        <a id="footer-linkedin" href="#" target="_blank" rel="noopener" class="social-link">LinkedIn</a>
-        <a id="footer-instagram" href="#" target="_blank" rel="noopener" class="social-link">Instagram</a>
+  <!-- ========== FAQ ========== -->
+  <section class="faq" id="faq">
+    <div class="container">
+      <div class="section-header">
+        <h2>Perguntas Frequentes</h2>
+        <p>Tire suas dúvidas antes de pedir seu orçamento</p>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-question">Quanto custa para fazer minha página? <span class="faq-icon">+</span></button>
+          <div class="faq-answer"><p>Páginas de link na bio e landing pages simples começam a partir de R$ 150. Se você precisar de algo maior ou com recursos extras, fazemos um orçamento personalizado.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">Quanto tempo demora para ficar pronto? <span class="faq-icon">+</span></button>
+          <div class="faq-answer"><p>Para páginas baseadas nos modelos do portfólio, a entrega média é de até 24 horas após o envio da logo, fotos e informações do seu negócio.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">Preciso pagar mensalidade? <span class="faq-icon">+</span></button>
+          <div class="faq-answer"><p>Não. Entrego o site publicado em hospedagem gratuita e rápida. Caso queira um domínio próprio (tipo suasmarca.com.br), o registro é opcional e pago diretamente à provedora do domínio.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">Como faço para pedir alterações depois? <span class="faq-icon">+</span></button>
+          <div class="faq-answer"><p>É só me chamar no WhatsApp. Antes de finalizar você revisa tudo e, se precisar ajustar preço, foto ou serviço no futuro, eu atualizo rapidinho.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CONTATO ========== -->
+  <section class="contato" id="contato">
+    <div class="container">
+      <div class="contato-box anim-item">
+        <h2>Vamos colocar sua página no ar?</h2>
+        <p>Me chama no WhatsApp, manda o link do seu Instagram e me diz qual modelo você mais gostou que eu te passo um orçamento sem compromisso.</p>
+        <div class="preco-destaque">A partir de R$ 150 • Projetos mais completos sob orçamento</div>
+        <br />
+        <a id="ctaWa" href="#" class="btn btn-whatsapp" target="_blank" rel="noopener">Chamar no WhatsApp Agora</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-logo">Daniel Oliveira</div>
+      <p>Desenvolvedor Web • Salvador, BA</p>
+      <div class="footer-links">
+        <a href="https://www.instagram.com/daniel.devtech/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.linkedin.com/in/daniel-oliveira-dos-santos-junior-9a655a346/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/danieldevtechti" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Daniel Oliveira. Todos os direitos reservados.</p>
       </div>
     </div>
   </footer>
 
   <script>
-    const CONFIG = {
-      whatsapp: "5571987564841",
-      github: "https://github.com/danieldevtechti",
-      linkedin: "https://www.linkedin.com/in/daniel-oliveira-dos-santos-junior-9a655a346/",
-      instagram: "https://www.instagram.com/daniel.devtech/"
-    };
+    document.addEventListener('DOMContentLoaded', function() {
+      // WhatsApp
+      const waMsg = encodeURIComponent('Olá, Daniel! Vi seu portfólio e quero fazer um orçamento para uma página do meu negócio.');
+      const waUrl = `https://wa.me/5571987564841?text=${waMsg}`;
+      document.getElementById('heroWa').href = waUrl;
+      document.getElementById('ctaWa').href = waUrl;
 
-    const WA_TEXT = encodeURIComponent(
-      "Olá, Daniel! Vi seu portfólio e quero conversar sobre uma landing page."
-    );
-    const WA_URL = `https://wa.me/${CONFIG.whatsapp}?text=${WA_TEXT}`;
-
-    document.getElementById("hero-wa").href = WA_URL;
-    document.getElementById("cta-wa").href = WA_URL;
-    document.getElementById("link-github").href = CONFIG.github;
-    document.getElementById("link-linkedin").href = CONFIG.linkedin;
-    document.getElementById("link-instagram").href = CONFIG.instagram;
-    document.getElementById("footer-github").href = CONFIG.github;
-    document.getElementById("footer-linkedin").href = CONFIG.linkedin;
-    document.getElementById("footer-instagram").href = CONFIG.instagram;
-
-    const PROJECTS = [
-      {
-        title: "Oficina Mecânica & Automotivo",
-        desc: "Estrutura escura de alta conversão para oficinas, estética automotiva e reparos.",
-        url: "https://oficinamecanicadaniel.netlify.app",
-        category: "auto-pet",
-        tag: "automotivo"
-      },
-      {
-        title: "Academia & Fitness",
-        desc: "Landing page com foco em planos, modalidades e agendamento de aula experimental.",
-        url: "https://academiadaniel.netlify.app",
-        category: "saude",
-        tag: "fitness"
-      },
-      {
-        title: "Advocacia & Escritório Jurídico",
-        desc: "Visual sóbrio destacando áreas de atuação, autoridade e contato direto.",
-        url: "https://advocaciadevdaniel.netlify.app",
-        category: "servicos",
-        tag: "jurídico"
-      },
-      {
-        title: "Clínica Estética",
-        desc: "Design limpo para procedimentos faciais, corporais e agendamentos.",
-        url: "https://clinicaesteticadaniel.netlify.app",
-        category: "saude",
-        tag: "estética"
-      },
-      {
-        title: "Clínica Médica",
-        desc: "Apresentação de especialidades, equipe, endereço e marcação de consultas.",
-        url: "https://clinicamedicadaniel.netlify.app",
-        category: "saude",
-        tag: "saúde"
-      },
-      {
-        title: "Coach & Consultor",
-        desc: "Página de autoridade pessoal para mentorias e captação de clientes.",
-        url: "https://coachconsultordaniel.netlify.app",
-        category: "servicos",
-        tag: "consultoria"
-      },
-      {
-        title: "Consultório Odontológico",
-        desc: "Destaque para tratamentos, prova social e agendamento ágil.",
-        url: "https://consultorioodontologicodaniel.netlify.app",
-        category: "saude",
-        tag: "odontologia"
-      },
-      {
-        title: "Contabilidade",
-        desc: "Comunicação objetiva para serviços contábeis e atendimento empresarial.",
-        url: "https://contabilidadedaniel.netlify.app",
-        category: "servicos",
-        tag: "negócios"
-      },
-      {
-        title: "Escola de Idiomas",
-        desc: "Estrutura voltada para captação de matrículas, metodologia e turmas.",
-        url: "https://escolaidiomasdaniel.netlify.app",
-        category: "servicos",
-        tag: "educação"
-      },
-      {
-        title: "Imobiliária",
-        desc: "Vitrine profissional para imóveis e geração direta de leads.",
-        url: "https://imobiliariadaniel.netlify.app",
-        category: "servicos",
-        tag: "imóveis"
-      },
-      {
-        title: "Infoprodutor",
-        desc: "Página de vendas direta para cursos, mentorias ou produtos digitais.",
-        url: "https://infoprodutordaniel.netlify.app",
-        category: "servicos",
-        tag: "digital"
-      },
-      {
-        title: "Loja de Roupa",
-        desc: "Visual moderno para destacar coleções e vendas pelo WhatsApp.",
-        url: "https://lojaroupadaniel.netlify.app",
-        category: "comercio",
-        tag: "moda"
-      },
-      {
-        title: "Pet Shop",
-        desc: "Layout acolhedor para banho, tosa, produtos e agendamento.",
-        url: "https://petshopdaniel.netlify.app",
-        category: "auto-pet",
-        tag: "pet"
-      },
-      {
-        title: "Restaurante",
-        desc: "Página para cardápio, horários, localização e pedidos ou reservas.",
-        url: "https://restaurantedaniel.netlify.app",
-        category: "comercio",
-        tag: "gastronomia"
-      },
-      {
-        title: "Salão de Beleza",
-        desc: "Apresentação de serviços, resultados e agendamento pelo WhatsApp.",
-        url: "https://salaobelezadaniel.netlify.app",
-        category: "saude",
-        tag: "beleza"
+      // Tema Claro / Escuro
+      const themeToggle = document.getElementById('themeToggle');
+      const root = document.documentElement;
+      if (localStorage.getItem('daniel_theme') === 'dark') {
+        root.setAttribute('data-theme', 'dark');
+        themeToggle.textContent = '☀️';
       }
-    ];
+      themeToggle.addEventListener('click', function() {
+        const isDark = root.getAttribute('data-theme') === 'dark';
+        if (isDark) {
+          root.removeAttribute('data-theme');
+          themeToggle.textContent = '🌙';
+          localStorage.setItem('daniel_theme', 'light');
+        } else {
+          root.setAttribute('data-theme', 'dark');
+          themeToggle.textContent = '☀️';
+          localStorage.setItem('daniel_theme', 'dark');
+        }
+      });
 
-    const grid = document.getElementById("projects-grid");
-    const filterButtons = document.querySelectorAll(".filter-btn");
+      // Menu Mobile (mesma lógica do seu script.js)
+      const navToggle = document.getElementById('navToggle');
+      const navMenu = document.getElementById('navMenu');
+      if (navToggle && navMenu) {
+        navToggle.addEventListener('click', function() {
+          navToggle.classList.toggle('active');
+          navMenu.classList.toggle('active');
+        });
+        navMenu.querySelectorAll('a').forEach(link => {
+          link.addEventListener('click', function() {
+            navToggle.classList.remove('active');
+            navMenu.classList.remove('active');
+          });
+        });
+      }
 
-    // Efeito spotlight nos cards
-    function attachCardGlow() {
-      document.querySelectorAll(".project-card").forEach((card) => {
-        card.addEventListener("mousemove", (e) => {
-          const rect = card.getBoundingClientRect();
-          card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
-          card.style.setProperty("--my", `${e.clientY - rect.top}px`);
+      // FAQ Acordeão (mesma lógica do seu script.js)
+      const faqItems = document.querySelectorAll('.faq-item');
+      faqItems.forEach(item => {
+        item.querySelector('.faq-question').addEventListener('click', function() {
+          const isActive = item.classList.contains('active');
+          faqItems.forEach(other => other.classList.remove('active'));
+          if (!isActive) item.classList.add('active');
         });
       });
-    }
 
-    function renderProjects(filter) {
-      const items = filter === "todos"
-        ? PROJECTS
-        : PROJECTS.filter((p) => p.category === filter);
+      // Projetos
+      const PROJECTS = [
+        { title: 'Oficina Mecânica & Automotivo', desc: 'Estrutura forte para oficinas, estética automotiva e reparos.', url: 'https://oficinamecanicadaniel.netlify.app', img: 'img/oficina.png', category: 'auto-pet', tag: 'Automotivo' },
+        { title: 'Academia & Fitness', desc: 'Planos, modalidades e agendamento de aula experimental.', url: 'https://academiadaniel.netlify.app', img: 'img/academia.png', category: 'saude', tag: 'Fitness' },
+        { title: 'Advocacia & Jurídico', desc: 'Visual sério destacando áreas de atuação e contato rápido.', url: 'https://advocaciadevdaniel.netlify.app', img: 'img/advocacia.png', category: 'servicos', tag: 'Jurídico' },
+        { title: 'Clínica Estética', desc: 'Design elegante para procedimentos e agendamento direto.', url: 'https://clinicaesteticadaniel.netlify.app', img: 'img/estetica.png', category: 'saude', tag: 'Estética' },
+        { title: 'Clínica Médica', desc: 'Especialidades, equipe e marcação de consultas simplificada.', url: 'https://clinicamedicadaniel.netlify.app', img: 'img/clinica.png', category: 'saude', tag: 'Saúde' },
+        { title: 'Coach & Consultor', desc: 'Página de autoridade para mentorias e novos clientes.', url: 'https://coachconsultordaniel.netlify.app', img: 'img/coach.png', category: 'servicos', tag: 'Consultoria' },
+        { title: 'Consultório Odontológico', desc: 'Tratamentos, avaliações e agendamento pelo WhatsApp.', url: 'https://consultorioodontologicodaniel.netlify.app', img: 'img/odonto.png', category: 'saude', tag: 'Odontologia' },
+        { title: 'Contabilidade', desc: 'Comunicação clara para serviços contábeis e empresas.', url: 'https://contabilidadedaniel.netlify.app', img: 'img/contabilidade.png', category: 'servicos', tag: 'Negócios' },
+        { title: 'Escola de Idiomas', desc: 'Foco em matrículas, metodologia e turmas abertas.', url: 'https://escolaidiomasdaniel.netlify.app', img: 'img/idiomas.png', category: 'servicos', tag: 'Educação' },
+        { title: 'Imobiliária', desc: 'Vitrine profissional para imóveis e geração de leads.', url: 'https://imobiliariadaniel.netlify.app', img: 'img/imobiliaria.png', category: 'servicos', tag: 'Imóveis' },
+        { title: 'Infoprodutor', desc: 'Página de vendas direta para cursos e mentorias.', url: 'https://infoprodutordaniel.netlify.app', img: 'img/infoprodutor.png', category: 'servicos', tag: 'Digital' },
+        { title: 'Loja de Roupa', desc: 'Visual moderno para destacar coleções e vender mais.', url: 'https://lojaroupadaniel.netlify.app', img: 'img/roupa.png', category: 'comercio', tag: 'Moda' },
+        { title: 'Pet Shop', desc: 'Visual acolhedor para banho, tosa e agendamento.', url: 'https://petshopdaniel.netlify.app', img: 'img/petshop.png', category: 'auto-pet', tag: 'Pet' },
+        { title: 'Restaurante', desc: 'Cardápio, horários, localização e pedidos fáceis.', url: 'https://restaurantedaniel.netlify.app', img: 'img/restaurante.png', category: 'comercio', tag: 'Gastronomia' },
+        { title: 'Salão de Beleza', desc: 'Serviços, resultados e agendamento em um clique.', url: 'https://salaobelezadaniel.netlify.app', img: 'img/salao.png', category: 'saude', tag: 'Beleza' }
+      ];
 
-      grid.innerHTML = items.map((p, index) => {
-        const num = String(index + 1).padStart(2, "0");
-        const host = p.url.replace("https://", "");
-        return `
-          <a href="${p.url}" target="_blank" rel="noopener" class="project-card">
-            <div>
-              <div class="project-meta">
-                <span class="project-idx">${num}</span>
-                <span class="project-tag">${p.tag}</span>
-              </div>
-              <h3>${p.title}</h3>
-              <p>${p.desc}</p>
+      const grid = document.getElementById('projetosGrid');
+      const filterBtns = document.querySelectorAll('.filter-btn');
+
+      function renderProjects(filter) {
+        const list = filter === 'todos' ? PROJECTS : PROJECTS.filter(p => p.category === filter);
+        grid.innerHTML = list.map(p => `
+          <a href="${p.url}" target="_blank" rel="noopener" class="projeto-card">
+            <div class="projeto-image">
+              <img src="${p.img}" alt="${p.title}" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+              <span class="thumb-fallback">${p.title}</span>
             </div>
-            <div class="project-footer">
-              <span>${host}</span>
-              <span class="arrow">↗</span>
+            <div class="projeto-content">
+              <div>
+                <h3>${p.title}</h3>
+                <p>${p.desc}</p>
+              </div>
+              <div>
+                <span class="tag-pill">${p.tag} • Ver site ↗</span>
+              </div>
             </div>
           </a>
-        `;
-      }).join("");
+        `).join('');
+      }
 
-      attachCardGlow();
-    }
-
-    filterButtons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        filterButtons.forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        renderProjects(btn.dataset.filter);
-      });
-    });
-
-    // Scroll reveal
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-            observer.unobserve(entry.target);
-          }
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', function() {
+          filterBtns.forEach(b => b.classList.remove('active'));
+          this.classList.add('active');
+          renderProjects(this.dataset.filter);
         });
-      },
-      { threshold: 0.12 }
-    );
+      });
 
-    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+      renderProjects('todos');
 
-    renderProjects("todos");
+      // Animação no scroll
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) entry.target.classList.add('in-view');
+        });
+      }, { threshold: 0.1 });
+
+      document.querySelectorAll('.anim-item').forEach(el => observer.observe(el));
+    });
   </script>
+  <a href="https://wa.me/5571987564841?text=Ol%C3%A1%2C%20Daniel!%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20fazer%20um%20or%C3%A7amento."
+   target="_blank"
+   rel="noopener"
+   aria-label="Chamar no WhatsApp"
+   style="position:fixed;bottom:22px;right:22px;z-index:999;width:58px;height:58px;border-radius:50%;background:#25d366;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(37,211,102,0.4);transition:transform 0.2s;"
+   onmouseover="this.style.transform='scale(1.08)'"
+   onmouseout="this.style.transform='scale(1)'">
+  <svg viewBox="0 0 32 32" width="32" height="32" fill="currentColor" aria-hidden="true">
+    <path d="M19.11 17.205c-.372 0-1.088 1.39-1.518 1.39a.63.63 0 0 1-.315-.1c-.802-.402-1.504-.817-2.163-1.447-.545-.516-1.146-1.29-1.46-1.963a.426.426 0 0 1-.073-.215c0-.33.99-.945.99-1.49 0-.143-.73-2.09-.832-2.335-.143-.372-.214-.487-.6-.487-.187 0-.36-.043-.53-.043-.302 0-.53.115-.746.315-.688.645-1.032 1.318-1.06 2.264v.114c-.015.99.472 1.977 1.017 2.78 1.23 1.82 2.506 3.41 4.554 4.34.616.287 2.035.888 2.722.888.817 0 2.15-.515 2.478-1.318.13-.33.244-.73.244-1.088 0-.058 0-.144-.03-.215-.1-.172-2.434-1.39-2.678-1.39zm-2.908 7.593c-1.747 0-3.48-.53-4.942-1.49L7.793 24.41l1.132-3.337a8.955 8.955 0 0 1-1.72-5.272c0-4.955 4.04-8.995 8.997-8.995S25.2 10.845 25.2 15.8c0 4.958-4.04 8.998-8.998 8.998zm0-19.798c-5.96 0-10.8 4.842-10.8 10.8 0 1.964.53 3.898 1.546 5.574L5 27.176l5.974-1.92a10.807 10.807 0 0 0 16.03-9.455c0-5.958-4.842-10.8-10.802-10.8z"/>
+  </svg>
+</a>
 </body>
 </html>
